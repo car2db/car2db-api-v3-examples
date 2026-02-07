@@ -1,0 +1,22 @@
+{
+  "name": "car2db-api-client",
+  "version": "3.0.0",
+  "description": "Car2DB API v3 JavaScript/Node.js client",
+  "type": "module",
+  "main": "car2db-client.js",
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "car2db",
+    "automotive",
+    "api",
+    "vehicles",
+    "cars"
+  ],
+  "author": "Car2DB",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

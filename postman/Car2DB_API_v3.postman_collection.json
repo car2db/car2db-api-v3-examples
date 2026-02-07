@@ -1,0 +1,1463 @@
+{
+	"info": {
+		"_postman_id": "car2db-api-v3-collection",
+		"name": "Car2DB API v3",
+		"description": "Complete collection of Car2DB API v3 endpoints with examples, tests, and a Quick Start Flow.\n\n**Required Setup:**\n1. Import the environment file (Car2DB_API_v3.postman_environment.json)\n2. Set your `api_key` in the environment\n3. Update `referer` to your domain\n\n**Features:**\n- All 26 API endpoints\n- Automatic header management\n- Response validation tests\n- Variable chaining between requests\n- Quick Start Flow for common use cases",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"auth": {
+		"type": "bearer",
+		"bearer": [
+			{
+				"key": "token",
+				"value": "{{api_key}}",
+				"type": "string"
+			}
+		]
+	},
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					"// Auto-set required headers",
+					"pm.request.headers.add({",
+					"    key: 'Referer',",
+					"    value: pm.collectionVariables.get('referer') || pm.environment.get('referer') || 'https://yourwebsite.com'",
+					"});",
+					"",
+					"pm.request.headers.add({",
+					"    key: 'Accept',",
+					"    value: 'application/ld+json'",
+					"});"
+				]
+			}
+		}
+	],
+	"item": [
+		{
+			"name": "Quick Start Flow",
+			"description": "Recommended sequence to explore the API: Get Makes → Get Models → Get Trims → Get Full Trim Details",
+			"item": [
+				{
+					"name": "1. Get Makes (Types=Car)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 200', () => {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"const response = pm.response.json();",
+									"",
+									"pm.test('Response has member array', () => {",
+									"    pm.expect(response).to.have.property('member');",
+									"    pm.expect(response.member).to.be.an('array');",
+									"});",
+									"",
+									"if (response.member && response.member.length > 0) {",
+									"    const firstMake = response.member[0];",
+									"    pm.collectionVariables.set('makeId', firstMake.id);",
+									"    pm.collectionVariables.set('makeName', firstMake.name);",
+									"    console.log('Saved makeId:', firstMake.id, '(' + firstMake.name + ')');",
+									"}"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/makes?typeId=1&page=1&itemsPerPage=25",
+							"host": ["{{base_url}}"],
+							"path": ["makes"],
+							"query": [
+								{
+									"key": "typeId",
+									"value": "1",
+									"description": "Filter by car type"
+								},
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "itemsPerPage",
+									"value": "25"
+								}
+							]
+						},
+						"description": "Get list of vehicle makes (manufacturers) filtered by type=Car"
+					}
+				},
+				{
+					"name": "2. Get Models (for selected Make)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 200', () => {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"const response = pm.response.json();",
+									"",
+									"if (response.member && response.member.length > 0) {",
+									"    const firstModel = response.member[0];",
+									"    pm.collectionVariables.set('modelId', firstModel.id);",
+									"    pm.collectionVariables.set('modelName', firstModel.name);",
+									"    console.log('Saved modelId:', firstModel.id, '(' + firstModel.name + ')');",
+									"}"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/models?makeId={{makeId}}&page=1&itemsPerPage=25",
+							"host": ["{{base_url}}"],
+							"path": ["models"],
+							"query": [
+								{
+									"key": "makeId",
+									"value": "{{makeId}}"
+								},
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "itemsPerPage",
+									"value": "25"
+								}
+							]
+						},
+						"description": "Get models for the previously selected make"
+					}
+				},
+				{
+					"name": "3. Get Trims (for selected Model)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 200', () => {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"const response = pm.response.json();",
+									"",
+									"if (response.member && response.member.length > 0) {",
+									"    const firstTrim = response.member[0];",
+									"    pm.collectionVariables.set('trimId', firstTrim.id);",
+									"    pm.collectionVariables.set('trimName', firstTrim.name);",
+									"    console.log('Saved trimId:', firstTrim.id, '(' + firstTrim.name + ')');",
+									"}"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/trims?modelId={{modelId}}&page=1&itemsPerPage=25",
+							"host": ["{{base_url}}"],
+							"path": ["trims"],
+							"query": [
+								{
+									"key": "modelId",
+									"value": "{{modelId}}"
+								},
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "itemsPerPage",
+									"value": "25"
+								}
+							]
+						},
+						"description": "Get trims (modifications) for the selected model"
+					}
+				},
+				{
+					"name": "4. Get Trim Full Details",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 200', () => {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"const response = pm.response.json();",
+									"",
+									"pm.test('Response has specifications', () => {",
+									"    pm.expect(response).to.have.property('specifications');",
+									"    pm.expect(response.specifications).to.be.an('array');",
+									"});",
+									"",
+									"pm.test('Response has equipments', () => {",
+									"    pm.expect(response).to.have.property('equipments');",
+									"    pm.expect(response.equipments).to.be.an('array');",
+									"});",
+									"",
+									"if (response.equipments && response.equipments.length > 0) {",
+									"    const firstEquipment = response.equipments[0];",
+									"    pm.collectionVariables.set('equipmentId', firstEquipment.id);",
+									"    console.log('Saved equipmentId:', firstEquipment.id);",
+									"}"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/trims/{{trimId}}/full",
+							"host": ["{{base_url}}"],
+							"path": ["trims", "{{trimId}}", "full"]
+						},
+						"description": "Get complete trim information including all specifications and available equipments (KEY ENDPOINT)"
+					}
+				},
+				{
+					"name": "5. Get Equipment Full Details",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 200', () => {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"const response = pm.response.json();",
+									"",
+									"pm.test('Response has option values', () => {",
+									"    pm.expect(response).to.have.property('optionValues');",
+									"    pm.expect(response.optionValues).to.be.an('array');",
+									"});"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/equipments/{{equipmentId}}/full",
+							"host": ["{{base_url}}"],
+							"path": ["equipments", "{{equipmentId}}", "full"]
+						},
+						"description": "Get complete equipment information with all options (KEY ENDPOINT)"
+					}
+				}
+			]
+		},
+		{
+			"name": "Types",
+			"description": "Vehicle types (Car, SUV, Truck, etc.)",
+			"item": [
+				{
+					"name": "Get Types",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 200', () => {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"const response = pm.response.json();",
+									"",
+									"pm.test('Response has member array', () => {",
+									"    pm.expect(response).to.have.property('member');",
+									"    pm.expect(response.member).to.be.an('array');",
+									"});",
+									"",
+									"pm.test('Response has totalItems', () => {",
+									"    pm.expect(response).to.have.property('totalItems');",
+									"    pm.expect(response.totalItems).to.be.a('number');",
+									"    pm.expect(response.totalItems).to.be.at.least(0);",
+									"});"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/types?page=1&itemsPerPage=25",
+							"host": ["{{base_url}}"],
+							"path": ["types"],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "itemsPerPage",
+									"value": "25"
+								}
+							]
+						},
+						"description": "Get paginated list of all vehicle types"
+					}
+				},
+				{
+					"name": "Get Type by ID",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 200', () => {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"const response = pm.response.json();",
+									"",
+									"pm.test('Response has id field', () => {",
+									"    pm.expect(response).to.have.property('id');",
+									"    pm.expect(response.id).to.be.a('number');",
+									"});"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/types/1",
+							"host": ["{{base_url}}"],
+							"path": ["types", "1"]
+						},
+						"description": "Get a single vehicle type by ID"
+					}
+				}
+			]
+		},
+		{
+			"name": "Makes",
+			"description": "Vehicle manufacturers/brands",
+			"item": [
+				{
+					"name": "Get Makes",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 200', () => {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"const response = pm.response.json();",
+									"",
+									"pm.test('Response has member array', () => {",
+									"    pm.expect(response).to.have.property('member');",
+									"    pm.expect(response.member).to.be.an('array');",
+									"});",
+									"",
+									"pm.test('Response has totalItems', () => {",
+									"    pm.expect(response).to.have.property('totalItems');",
+									"    pm.expect(response.totalItems).to.be.at.least(0);",
+									"});"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/makes?typeId=1&page=1&itemsPerPage=25",
+							"host": ["{{base_url}}"],
+							"path": ["makes"],
+							"query": [
+								{
+									"key": "typeId",
+									"value": "1",
+									"description": "Filter by vehicle type (optional)"
+								},
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "itemsPerPage",
+									"value": "25"
+								}
+							]
+						},
+						"description": "Get paginated list of vehicle makes, optionally filtered by type"
+					}
+				},
+				{
+					"name": "Get Make by ID",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 200', () => {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"const response = pm.response.json();",
+									"",
+									"pm.test('Response has id field', () => {",
+									"    pm.expect(response).to.have.property('id');",
+									"});"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/makes/{{makeId}}",
+							"host": ["{{base_url}}"],
+							"path": ["makes", "{{makeId}}"]
+						},
+						"description": "Get a single make by ID"
+					}
+				}
+			]
+		},
+		{
+			"name": "Models",
+			"description": "Vehicle models",
+			"item": [
+				{
+					"name": "Get Models",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 200', () => {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"const response = pm.response.json();",
+									"",
+									"pm.test('Response has member array', () => {",
+									"    pm.expect(response).to.have.property('member');",
+									"    pm.expect(response.member).to.be.an('array');",
+									"});",
+									"",
+									"pm.test('Response has totalItems', () => {",
+									"    pm.expect(response).to.have.property('totalItems');",
+									"    pm.expect(response.totalItems).to.be.at.least(0);",
+									"});"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/models?makeId={{makeId}}&page=1&itemsPerPage=25",
+							"host": ["{{base_url}}"],
+							"path": ["models"],
+							"query": [
+								{
+									"key": "makeId",
+									"value": "{{makeId}}",
+									"description": "Filter by make ID (optional)"
+								},
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "itemsPerPage",
+									"value": "25"
+								}
+							]
+						},
+						"description": "Get paginated list of models, optionally filtered by make or type"
+					}
+				},
+				{
+					"name": "Get Model by ID",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 200', () => {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"const response = pm.response.json();",
+									"",
+									"pm.test('Response has id field', () => {",
+									"    pm.expect(response).to.have.property('id');",
+									"});"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/models/{{modelId}}",
+							"host": ["{{base_url}}"],
+							"path": ["models", "{{modelId}}"]
+						},
+						"description": "Get a single model by ID"
+					}
+				}
+			]
+		},
+		{
+			"name": "Generations",
+			"description": "Vehicle generations (production cycles)",
+			"item": [
+				{
+					"name": "Get Generations",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 200', () => {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"const response = pm.response.json();",
+									"",
+									"pm.test('Response has member array', () => {",
+									"    pm.expect(response).to.have.property('member');",
+									"    pm.expect(response.member).to.be.an('array');",
+									"});",
+									"",
+									"pm.test('Response has totalItems', () => {",
+									"    pm.expect(response).to.have.property('totalItems');",
+									"    pm.expect(response.totalItems).to.be.at.least(0);",
+									"});"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/generations?modelId={{modelId}}&page=1&itemsPerPage=25",
+							"host": ["{{base_url}}"],
+							"path": ["generations"],
+							"query": [
+								{
+									"key": "modelId",
+									"value": "{{modelId}}",
+									"description": "Filter by model ID (optional)"
+								},
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "itemsPerPage",
+									"value": "25"
+								}
+							]
+						},
+						"description": "Get paginated list of generations, optionally filtered by model"
+					}
+				},
+				{
+					"name": "Get Generation by ID",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 200', () => {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"const response = pm.response.json();",
+									"",
+									"pm.test('Response has id field', () => {",
+									"    pm.expect(response).to.have.property('id');",
+									"});"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/generations/1",
+							"host": ["{{base_url}}"],
+							"path": ["generations", "1"]
+						},
+						"description": "Get a single generation by ID"
+					}
+				}
+			]
+		},
+		{
+			"name": "Series",
+			"description": "Vehicle series (engine/transmission variants)",
+			"item": [
+				{
+					"name": "Get Series",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 200', () => {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"const response = pm.response.json();",
+									"",
+									"pm.test('Response has member array', () => {",
+									"    pm.expect(response).to.have.property('member');",
+									"    pm.expect(response.member).to.be.an('array');",
+									"});",
+									"",
+									"pm.test('Response has totalItems', () => {",
+									"    pm.expect(response).to.have.property('totalItems');",
+									"    pm.expect(response.totalItems).to.be.at.least(0);",
+									"});"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/series?modelId={{modelId}}&page=1&itemsPerPage=25",
+							"host": ["{{base_url}}"],
+							"path": ["series"],
+							"query": [
+								{
+									"key": "modelId",
+									"value": "{{modelId}}",
+									"description": "Filter by model ID (optional)"
+								},
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "itemsPerPage",
+									"value": "25"
+								}
+							]
+						},
+						"description": "Get paginated list of series"
+					}
+				},
+				{
+					"name": "Get Series by ID",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 200', () => {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"const response = pm.response.json();",
+									"",
+									"pm.test('Response has id field', () => {",
+									"    pm.expect(response).to.have.property('id');",
+									"});"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/series/1",
+							"host": ["{{base_url}}"],
+							"path": ["series", "1"]
+						},
+						"description": "Get a single series by ID"
+					}
+				}
+			]
+		},
+		{
+			"name": "Trims",
+			"description": "Vehicle trims / modifications",
+			"item": [
+				{
+					"name": "Get Trims",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 200', () => {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"const response = pm.response.json();",
+									"",
+									"pm.test('Response has member array', () => {",
+									"    pm.expect(response).to.have.property('member');",
+									"    pm.expect(response.member).to.be.an('array');",
+									"});",
+									"",
+									"pm.test('Response has totalItems', () => {",
+									"    pm.expect(response).to.have.property('totalItems');",
+									"    pm.expect(response.totalItems).to.be.at.least(0);",
+									"});"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/trims?seriesId=1&page=1&itemsPerPage=25",
+							"host": ["{{base_url}}"],
+							"path": ["trims"],
+							"query": [
+								{
+									"key": "seriesId",
+									"value": "1",
+									"description": "Filter by series ID (optional)"
+								},
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "itemsPerPage",
+									"value": "25"
+								}
+							]
+						},
+						"description": "Get paginated list of trims"
+					}
+				},
+				{
+					"name": "Get Trim by ID",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 200', () => {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"const response = pm.response.json();",
+									"",
+									"pm.test('Response has id field', () => {",
+									"    pm.expect(response).to.have.property('id');",
+									"});"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/trims/{{trimId}}",
+							"host": ["{{base_url}}"],
+							"path": ["trims", "{{trimId}}"]
+						},
+						"description": "Get a single trim by ID"
+					}
+				},
+				{
+					"name": "Get Trim Full (KEY ENDPOINT)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 200', () => {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"const response = pm.response.json();",
+									"",
+									"pm.test('Response has id field', () => {",
+									"    pm.expect(response).to.have.property('id');",
+									"});",
+									"",
+									"pm.test('Response has specifications', () => {",
+									"    pm.expect(response).to.have.property('specifications');",
+									"    pm.expect(response.specifications).to.be.an('array');",
+									"});",
+									"",
+									"pm.test('Response has equipments', () => {",
+									"    pm.expect(response).to.have.property('equipments');",
+									"    pm.expect(response.equipments).to.be.an('array');",
+									"});"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/trims/{{trimId}}/full",
+							"host": ["{{base_url}}"],
+							"path": ["trims", "{{trimId}}", "full"]
+						},
+						"description": "Get complete trim information including specifications and equipments in one call (RECOMMENDED)"
+					}
+				}
+			]
+		},
+		{
+			"name": "Equipments",
+			"description": "Equipment packages",
+			"item": [
+				{
+					"name": "Get Equipments",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 200', () => {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"const response = pm.response.json();",
+									"",
+									"pm.test('Response has member array', () => {",
+									"    pm.expect(response).to.have.property('member');",
+									"    pm.expect(response.member).to.be.an('array');",
+									"});",
+									"",
+									"pm.test('Response has totalItems', () => {",
+									"    pm.expect(response).to.have.property('totalItems');",
+									"    pm.expect(response.totalItems).to.be.at.least(0);",
+									"});"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/equipments?trimId={{trimId}}&page=1&itemsPerPage=25",
+							"host": ["{{base_url}}"],
+							"path": ["equipments"],
+							"query": [
+								{
+									"key": "trimId",
+									"value": "{{trimId}}",
+									"description": "Filter by trim ID (optional)"
+								},
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "itemsPerPage",
+									"value": "25"
+								}
+							]
+						},
+						"description": "Get paginated list of equipments"
+					}
+				},
+				{
+					"name": "Get Equipment by ID",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 200', () => {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"const response = pm.response.json();",
+									"",
+									"pm.test('Response has id field', () => {",
+									"    pm.expect(response).to.have.property('id');",
+									"});"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/equipments/{{equipmentId}}",
+							"host": ["{{base_url}}"],
+							"path": ["equipments", "{{equipmentId}}"]
+						},
+						"description": "Get a single equipment by ID"
+					}
+				},
+				{
+					"name": "Get Equipment Full (KEY ENDPOINT)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 200', () => {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"const response = pm.response.json();",
+									"",
+									"pm.test('Response has id field', () => {",
+									"    pm.expect(response).to.have.property('id');",
+									"});",
+									"",
+									"pm.test('Response has option values', () => {",
+									"    pm.expect(response).to.have.property('optionValues');",
+									"    pm.expect(response.optionValues).to.be.an('array');",
+									"});"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/equipments/{{equipmentId}}/full",
+							"host": ["{{base_url}}"],
+							"path": ["equipments", "{{equipmentId}}", "full"]
+						},
+						"description": "Get complete equipment information with all options in one call (RECOMMENDED)"
+					}
+				}
+			]
+		},
+		{
+			"name": "Specifications",
+			"description": "Specification types and categories",
+			"item": [
+				{
+					"name": "Get Specifications",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 200', () => {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"const response = pm.response.json();",
+									"",
+									"pm.test('Response has member array', () => {",
+									"    pm.expect(response).to.have.property('member');",
+									"    pm.expect(response.member).to.be.an('array');",
+									"});",
+									"",
+									"pm.test('Response has totalItems', () => {",
+									"    pm.expect(response).to.have.property('totalItems');",
+									"    pm.expect(response.totalItems).to.be.at.least(0);",
+									"});"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/specifications?page=1&itemsPerPage=25",
+							"host": ["{{base_url}}"],
+							"path": ["specifications"],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "itemsPerPage",
+									"value": "25"
+								}
+							]
+						},
+						"description": "Get paginated list of specification types"
+					}
+				},
+				{
+					"name": "Get Specification by ID",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 200', () => {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"const response = pm.response.json();",
+									"",
+									"pm.test('Response has id field', () => {",
+									"    pm.expect(response).to.have.property('id');",
+									"});"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/specifications/1",
+							"host": ["{{base_url}}"],
+							"path": ["specifications", "1"]
+						},
+						"description": "Get a single specification type by ID"
+					}
+				}
+			]
+		},
+		{
+			"name": "Specification Values",
+			"description": "Actual specification values for trims",
+			"item": [
+				{
+					"name": "Get Specification Values",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 200', () => {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"const response = pm.response.json();",
+									"",
+									"pm.test('Response has member array', () => {",
+									"    pm.expect(response).to.have.property('member');",
+									"    pm.expect(response.member).to.be.an('array');",
+									"});",
+									"",
+									"pm.test('Response has totalItems', () => {",
+									"    pm.expect(response).to.have.property('totalItems');",
+									"    pm.expect(response.totalItems).to.be.at.least(0);",
+									"});"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/specification_values?trimId={{trimId}}&page=1&itemsPerPage=50",
+							"host": ["{{base_url}}"],
+							"path": ["specification_values"],
+							"query": [
+								{
+									"key": "trimId",
+									"value": "{{trimId}}",
+									"description": "Filter by trim ID (optional)"
+								},
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "itemsPerPage",
+									"value": "50"
+								}
+							]
+						},
+						"description": "Get specification values, optionally filtered by trim or specification type"
+					}
+				},
+				{
+					"name": "Get Specification Value by ID",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 200', () => {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"const response = pm.response.json();",
+									"",
+									"pm.test('Response has id field', () => {",
+									"    pm.expect(response).to.have.property('id');",
+									"});"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/specification_values/1",
+							"host": ["{{base_url}}"],
+							"path": ["specification_values", "1"]
+						},
+						"description": "Get a single specification value by ID"
+					}
+				}
+			]
+		},
+		{
+			"name": "Options",
+			"description": "Option types and categories",
+			"item": [
+				{
+					"name": "Get Options",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 200', () => {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"const response = pm.response.json();",
+									"",
+									"pm.test('Response has member array', () => {",
+									"    pm.expect(response).to.have.property('member');",
+									"    pm.expect(response.member).to.be.an('array');",
+									"});",
+									"",
+									"pm.test('Response has totalItems', () => {",
+									"    pm.expect(response).to.have.property('totalItems');",
+									"    pm.expect(response.totalItems).to.be.at.least(0);",
+									"});"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/options?page=1&itemsPerPage=25",
+							"host": ["{{base_url}}"],
+							"path": ["options"],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "itemsPerPage",
+									"value": "25"
+								}
+							]
+						},
+						"description": "Get paginated list of option types"
+					}
+				},
+				{
+					"name": "Get Option by ID",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 200', () => {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"const response = pm.response.json();",
+									"",
+									"pm.test('Response has id field', () => {",
+									"    pm.expect(response).to.have.property('id');",
+									"});"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/options/1",
+							"host": ["{{base_url}}"],
+							"path": ["options", "1"]
+						},
+						"description": "Get a single option type by ID"
+					}
+				}
+			]
+		},
+		{
+			"name": "Option Values",
+			"description": "Actual option values for equipments",
+			"item": [
+				{
+					"name": "Get Option Values",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 200', () => {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"const response = pm.response.json();",
+									"",
+									"pm.test('Response has member array', () => {",
+									"    pm.expect(response).to.have.property('member');",
+									"    pm.expect(response.member).to.be.an('array');",
+									"});",
+									"",
+									"pm.test('Response has totalItems', () => {",
+									"    pm.expect(response).to.have.property('totalItems');",
+									"    pm.expect(response.totalItems).to.be.at.least(0);",
+									"});"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/option_values?equipmentId={{equipmentId}}&page=1&itemsPerPage=50",
+							"host": ["{{base_url}}"],
+							"path": ["option_values"],
+							"query": [
+								{
+									"key": "equipmentId",
+									"value": "{{equipmentId}}",
+									"description": "Filter by equipment ID (optional)"
+								},
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "itemsPerPage",
+									"value": "50"
+								}
+							]
+						},
+						"description": "Get option values, optionally filtered by equipment or option type"
+					}
+				},
+				{
+					"name": "Get Option Value by ID",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 200', () => {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"const response = pm.response.json();",
+									"",
+									"pm.test('Response has id field', () => {",
+									"    pm.expect(response).to.have.property('id');",
+									"});"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/option_values/1",
+							"host": ["{{base_url}}"],
+							"path": ["option_values", "1"]
+						},
+						"description": "Get a single option value by ID"
+					}
+				}
+			]
+		},
+		{
+			"name": "Search",
+			"description": "Vehicle search functionality",
+			"item": [
+				{
+					"name": "Search Vehicles",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 200', () => {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"const response = pm.response.json();",
+									"",
+									"pm.test('Response has member array', () => {",
+									"    pm.expect(response).to.have.property('member');",
+									"    pm.expect(response.member).to.be.an('array');",
+									"});",
+									"",
+									"pm.test('Response has totalItems', () => {",
+									"    pm.expect(response).to.have.property('totalItems');",
+									"    pm.expect(response.totalItems).to.be.at.least(0);",
+									"});"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/search/vehicles?q=BMW X5&yearFrom=2018&yearTo=2024",
+							"host": ["{{base_url}}"],
+							"path": ["search", "vehicles"],
+							"query": [
+								{
+									"key": "q",
+									"value": "BMW X5",
+									"description": "Search query (required)"
+								},
+								{
+									"key": "yearFrom",
+									"value": "2018",
+									"description": "Minimum year (optional)"
+								},
+								{
+									"key": "yearTo",
+									"value": "2024",
+									"description": "Maximum year (optional)"
+								}
+							]
+						},
+						"description": "Search for vehicles with full-text query and optional year filtering (KEY ENDPOINT)"
+					}
+				}
+			]
+		},
+		{
+			"name": "Years",
+			"description": "Year-based data availability",
+			"item": [
+				{
+					"name": "Get Year Data",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 200', () => {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"const response = pm.response.json();",
+									"",
+									"pm.test('Response has year field', () => {",
+									"    pm.expect(response).to.have.property('year');",
+									"});",
+									"",
+									"pm.test('Response has makeIds array', () => {",
+									"    pm.expect(response).to.have.property('makeIds');",
+									"    pm.expect(response.makeIds).to.be.an('array');",
+									"});",
+									"",
+									"pm.test('Response has modelIds array', () => {",
+									"    pm.expect(response).to.have.property('modelIds');",
+									"    pm.expect(response.modelIds).to.be.an('array');",
+									"});",
+									"",
+									"pm.test('Response has trimIds array', () => {",
+									"    pm.expect(response).to.have.property('trimIds');",
+									"    pm.expect(response.trimIds).to.be.an('array');",
+									"});"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/years/2024",
+							"host": ["{{base_url}}"],
+							"path": ["years", "2024"]
+						},
+						"description": "Get available makes, models, and trims for a specific production year"
+					}
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "makeId",
+			"value": "1",
+			"type": "string"
+		},
+		{
+			"key": "makeName",
+			"value": "BMW",
+			"type": "string"
+		},
+		{
+			"key": "modelId",
+			"value": "1",
+			"type": "string"
+		},
+		{
+			"key": "modelName",
+			"value": "X5",
+			"type": "string"
+		},
+		{
+			"key": "trimId",
+			"value": "1",
+			"type": "string"
+		},
+		{
+			"key": "trimName",
+			"value": "xDrive40i 3.0 AT",
+			"type": "string"
+		},
+		{
+			"key": "equipmentId",
+			"value": "1",
+			"type": "string"
+		}
+	]
+}

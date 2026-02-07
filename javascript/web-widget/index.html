@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car2DB API Vehicle Explorer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚗 Car2DB Vehicle Explorer</h1>
+            <p>Explore automotive specifications using the Car2DB API</p>
+        </header>
+
+        <section class="api-config">
+            <h2>API Configuration</h2>
+            <div class="config-grid">
+                <div class="form-group">
+                    <label for="api-key">API Key *</label>
+                    <input 
+                        type="text" 
+                        id="api-key" 
+                        placeholder="your-api-key-here"
+                        autocomplete="off"
+                    >
+                    <small>Required: Your Car2DB API authentication key</small>
+                </div>
+                <div class="form-group">
+                    <label for="referer">Referer *</label>
+                    <input 
+                        type="text" 
+                        id="referer" 
+                        placeholder="https://yourwebsite.com"
+                        autocomplete="off"
+                    >
+                    <small>Required: Your website domain</small>
+                </div>
+            </div>
+        </section>
+
+        <section class="vehicle-selector">
+            <h2>Select Vehicle</h2>
+            
+            <div class="selector-grid">
+                <div class="form-group">
+                    <label for="year">Year (Optional)</label>
+                    <select id="year" disabled>
+                        <option value="">-- All Years --</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="make">Make *</label>
+                    <select id="make" disabled>
+                        <option value="">-- Select Make --</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="model">Model *</label>
+                    <select id="model" disabled>
+                        <option value="">-- Select Model --</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="generation">Generation</label>
+                    <select id="generation" disabled>
+                        <option value="">-- Select Generation --</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="series">Series</label>
+                    <select id="series" disabled>
+                        <option value="">-- Select Series --</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="trim">Trim (Modification) *</label>
+                    <select id="trim" disabled>
+                        <option value="">-- Select Trim --</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="loading-indicator" class="loading hidden">
+                <div class="spinner"></div>
+                <span>Loading...</span>
+            </div>
+
+            <div id="error-message" class="error-message hidden"></div>
+        </section>
+
+        <section id="specs-section" class="specs-section hidden">
+            <h2>Vehicle Specifications</h2>
+            
+            <div class="vehicle-header">
+                <h3 id="vehicle-title"></h3>
+                <p id="vehicle-years"></p>
+            </div>
+
+            <div class="key-specs" id="key-specs"></div>
+
+            <div class="all-specs">
+                <h3>All Specifications</h3>
+                <div id="all-specs-content"></div>
+            </div>
+
+            <div class="equipment-selector">
+                <h3>Equipment Packages</h3>
+                <div class="form-group">
+                    <label for="equipment">Select Equipment Package</label>
+                    <select id="equipment">
+                        <option value="">-- Select Equipment --</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <section id="options-section" class="options-section hidden">
+            <h2>Equipment Options</h2>
+            <h3 id="equipment-title"></h3>
+            <div id="options-content"></div>
+        </section>
+
+        <footer>
+            <p>Powered by <a href="https://car2db.com" target="_blank">Car2DB API v3</a></p>
+        </footer>
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>
