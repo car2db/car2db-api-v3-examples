@@ -256,8 +256,7 @@
               "example": "en-US"
             },
             "style": "simple",
-            "explode": false,
-            "allowReserved": false
+            "explode": false
           }
         ],
         "deprecated": false
@@ -342,8 +341,7 @@
               "type": "string"
             },
             "style": "simple",
-            "explode": false,
-            "allowReserved": false
+            "explode": false
           },
           {
             "name": "Accept-Language",
@@ -374,8 +372,7 @@
               "example": "en-US"
             },
             "style": "simple",
-            "explode": false,
-            "allowReserved": false
+            "explode": false
           }
         ],
         "deprecated": false
@@ -411,8 +408,10 @@
                       "type": "string"
                     },
                     "year": {
-                      "type": "integer",
-                      "nullable": true
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
                     },
                     "breadcrumbs": {
                       "type": "object",
@@ -477,8 +476,7 @@
               "type": "integer"
             },
             "style": "simple",
-            "explode": false,
-            "allowReserved": false
+            "explode": false
           },
           {
             "name": "Accept-Language",
@@ -509,8 +507,7 @@
               "example": "en-US"
             },
             "style": "simple",
-            "explode": false,
-            "allowReserved": false
+            "explode": false
           }
         ],
         "deprecated": false
@@ -757,8 +754,7 @@
               "example": "en-US"
             },
             "style": "simple",
-            "explode": false,
-            "allowReserved": false
+            "explode": false
           }
         ],
         "deprecated": false
@@ -843,8 +839,7 @@
               "type": "string"
             },
             "style": "simple",
-            "explode": false,
-            "allowReserved": false
+            "explode": false
           },
           {
             "name": "Accept-Language",
@@ -875,8 +870,7 @@
               "example": "en-US"
             },
             "style": "simple",
-            "explode": false,
-            "allowReserved": false
+            "explode": false
           }
         ],
         "deprecated": false
@@ -1109,8 +1103,7 @@
               "example": "en-US"
             },
             "style": "simple",
-            "explode": false,
-            "allowReserved": false
+            "explode": false
           }
         ],
         "deprecated": false
@@ -1195,8 +1188,7 @@
               "type": "string"
             },
             "style": "simple",
-            "explode": false,
-            "allowReserved": false
+            "explode": false
           },
           {
             "name": "Accept-Language",
@@ -1227,8 +1219,7 @@
               "example": "en-US"
             },
             "style": "simple",
-            "explode": false,
-            "allowReserved": false
+            "explode": false
           }
         ],
         "deprecated": false
@@ -1475,8 +1466,7 @@
               "example": "en-US"
             },
             "style": "simple",
-            "explode": false,
-            "allowReserved": false
+            "explode": false
           }
         ],
         "deprecated": false
@@ -1561,8 +1551,7 @@
               "type": "string"
             },
             "style": "simple",
-            "explode": false,
-            "allowReserved": false
+            "explode": false
           },
           {
             "name": "Accept-Language",
@@ -1593,8 +1582,7 @@
               "example": "en-US"
             },
             "style": "simple",
-            "explode": false,
-            "allowReserved": false
+            "explode": false
           }
         ],
         "deprecated": false
@@ -1855,8 +1843,7 @@
               "example": "en-US"
             },
             "style": "simple",
-            "explode": false,
-            "allowReserved": false
+            "explode": false
           }
         ],
         "deprecated": false
@@ -1941,8 +1928,7 @@
               "type": "string"
             },
             "style": "simple",
-            "explode": false,
-            "allowReserved": false
+            "explode": false
           },
           {
             "name": "Accept-Language",
@@ -1973,8 +1959,7 @@
               "example": "en-US"
             },
             "style": "simple",
-            "explode": false,
-            "allowReserved": false
+            "explode": false
           }
         ],
         "deprecated": false
@@ -2172,8 +2157,10 @@
             "deprecated": false,
             "allowEmptyValue": false,
             "schema": {
-              "type": "integer",
-              "nullable": true
+              "type": [
+                "integer",
+                "null"
+              ]
             },
             "style": "form",
             "explode": false,
@@ -2222,8 +2209,7 @@
               "example": "en-US"
             },
             "style": "simple",
-            "explode": false,
-            "allowReserved": false
+            "explode": false
           }
         ],
         "deprecated": false
@@ -2308,8 +2294,7 @@
               "type": "string"
             },
             "style": "simple",
-            "explode": false,
-            "allowReserved": false
+            "explode": false
           },
           {
             "name": "Accept-Language",
@@ -2340,8 +2325,7 @@
               "example": "en-US"
             },
             "style": "simple",
-            "explode": false,
-            "allowReserved": false
+            "explode": false
           }
         ],
         "deprecated": false
@@ -2602,8 +2586,7 @@
               "example": "en-US"
             },
             "style": "simple",
-            "explode": false,
-            "allowReserved": false
+            "explode": false
           }
         ],
         "deprecated": false
@@ -2688,8 +2671,7 @@
               "type": "string"
             },
             "style": "simple",
-            "explode": false,
-            "allowReserved": false
+            "explode": false
           },
           {
             "name": "Accept-Language",
@@ -2720,8 +2702,7 @@
               "example": "en-US"
             },
             "style": "simple",
-            "explode": false,
-            "allowReserved": false
+            "explode": false
           }
         ],
         "deprecated": false
@@ -2982,8 +2963,7 @@
               "example": "en-US"
             },
             "style": "simple",
-            "explode": false,
-            "allowReserved": false
+            "explode": false
           }
         ],
         "deprecated": false
@@ -3068,8 +3048,7 @@
               "type": "string"
             },
             "style": "simple",
-            "explode": false,
-            "allowReserved": false
+            "explode": false
           },
           {
             "name": "Accept-Language",
@@ -3100,8 +3079,7 @@
               "example": "en-US"
             },
             "style": "simple",
-            "explode": false,
-            "allowReserved": false
+            "explode": false
           }
         ],
         "deprecated": false
@@ -3299,8 +3277,10 @@
             "deprecated": false,
             "allowEmptyValue": false,
             "schema": {
-              "type": "integer",
-              "nullable": true
+              "type": [
+                "integer",
+                "null"
+              ]
             },
             "style": "form",
             "explode": false,
@@ -3349,8 +3329,7 @@
               "example": "en-US"
             },
             "style": "simple",
-            "explode": false,
-            "allowReserved": false
+            "explode": false
           }
         ],
         "deprecated": false
@@ -3435,8 +3414,7 @@
               "type": "string"
             },
             "style": "simple",
-            "explode": false,
-            "allowReserved": false
+            "explode": false
           },
           {
             "name": "Accept-Language",
@@ -3467,8 +3445,7 @@
               "example": "en-US"
             },
             "style": "simple",
-            "explode": false,
-            "allowReserved": false
+            "explode": false
           }
         ],
         "deprecated": false
@@ -3729,8 +3706,7 @@
               "example": "en-US"
             },
             "style": "simple",
-            "explode": false,
-            "allowReserved": false
+            "explode": false
           }
         ],
         "deprecated": false
@@ -3815,8 +3791,7 @@
               "type": "string"
             },
             "style": "simple",
-            "explode": false,
-            "allowReserved": false
+            "explode": false
           },
           {
             "name": "Accept-Language",
@@ -3847,8 +3822,7 @@
               "example": "en-US"
             },
             "style": "simple",
-            "explode": false,
-            "allowReserved": false
+            "explode": false
           }
         ],
         "deprecated": false
@@ -3949,8 +3923,7 @@
               "type": "string"
             },
             "style": "simple",
-            "explode": false,
-            "allowReserved": false
+            "explode": false
           },
           {
             "name": "Accept-Language",
@@ -3981,8 +3954,7 @@
               "example": "en-US"
             },
             "style": "simple",
-            "explode": false,
-            "allowReserved": false
+            "explode": false
           }
         ],
         "deprecated": false
@@ -4201,8 +4173,7 @@
               "example": "en-US"
             },
             "style": "simple",
-            "explode": false,
-            "allowReserved": false
+            "explode": false
           }
         ],
         "deprecated": false
@@ -4287,8 +4258,7 @@
               "type": "string"
             },
             "style": "simple",
-            "explode": false,
-            "allowReserved": false
+            "explode": false
           },
           {
             "name": "Accept-Language",
@@ -4319,8 +4289,7 @@
               "example": "en-US"
             },
             "style": "simple",
-            "explode": false,
-            "allowReserved": false
+            "explode": false
           }
         ],
         "deprecated": false
@@ -4563,8 +4532,7 @@
               "example": "en-US"
             },
             "style": "simple",
-            "explode": false,
-            "allowReserved": false
+            "explode": false
           }
         ],
         "deprecated": false
@@ -4649,8 +4617,7 @@
               "type": "string"
             },
             "style": "simple",
-            "explode": false,
-            "allowReserved": false
+            "explode": false
           },
           {
             "name": "typeId",
@@ -4695,8 +4662,7 @@
               "example": "en-US"
             },
             "style": "simple",
-            "explode": false,
-            "allowReserved": false
+            "explode": false
           }
         ],
         "deprecated": false
@@ -4818,8 +4784,10 @@
             "type": "string"
           },
           "year": {
-            "type": "integer",
-            "nullable": true
+            "type": [
+              "integer",
+              "null"
+            ]
           },
           "dateCreate": {
             "type": "integer"
@@ -4874,8 +4842,10 @@
                 }
               },
               "generation": {
-                "type": "object",
-                "nullable": true,
+                "type": [
+                  "object",
+                  "null"
+                ],
                 "properties": {
                   "id": {
                     "type": "integer"
@@ -4884,12 +4854,16 @@
                     "type": "string"
                   },
                   "yearBegin": {
-                    "type": "string",
-                    "nullable": true
+                    "type": [
+                      "string",
+                      "null"
+                    ]
                   },
                   "yearEnd": {
-                    "type": "string",
-                    "nullable": true
+                    "type": [
+                      "string",
+                      "null"
+                    ]
                   }
                 }
               },
@@ -4970,8 +4944,10 @@
             "type": "string"
           },
           "year": {
-            "type": "integer",
-            "nullable": true
+            "type": [
+              "integer",
+              "null"
+            ]
           },
           "dateCreate": {
             "type": "integer"
@@ -5026,8 +5002,10 @@
                 }
               },
               "generation": {
-                "type": "object",
-                "nullable": true,
+                "type": [
+                  "object",
+                  "null"
+                ],
                 "properties": {
                   "id": {
                     "type": "integer"
@@ -5036,12 +5014,16 @@
                     "type": "string"
                   },
                   "yearBegin": {
-                    "type": "string",
-                    "nullable": true
+                    "type": [
+                      "string",
+                      "null"
+                    ]
                   },
                   "yearEnd": {
-                    "type": "string",
-                    "nullable": true
+                    "type": [
+                      "string",
+                      "null"
+                    ]
                   }
                 }
               },
@@ -5211,12 +5193,16 @@
             "type": "string"
           },
           "yearBegin": {
-            "type": "string",
-            "nullable": true
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "yearEnd": {
-            "type": "string",
-            "nullable": true
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "dateCreate": {
             "type": "integer"
@@ -5325,12 +5311,16 @@
             "type": "string"
           },
           "yearBegin": {
-            "type": "string",
-            "nullable": true
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "yearEnd": {
-            "type": "string",
-            "nullable": true
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "dateCreate": {
             "type": "integer"
@@ -5833,12 +5823,16 @@
             "type": "integer"
           },
           "name": {
-            "type": "string",
-            "nullable": true
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "optionParentId": {
-            "type": "integer",
-            "nullable": true
+            "type": [
+              "integer",
+              "null"
+            ]
           },
           "dateCreate": {
             "type": "integer"
@@ -5905,12 +5899,16 @@
             "type": "integer"
           },
           "name": {
-            "type": "string",
-            "nullable": true
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "optionParentId": {
-            "type": "integer",
-            "nullable": true
+            "type": [
+              "integer",
+              "null"
+            ]
           },
           "dateCreate": {
             "type": "integer"
@@ -5945,8 +5943,10 @@
             "type": "integer"
           },
           "generationId": {
-            "type": "integer",
-            "nullable": true
+            "type": [
+              "integer",
+              "null"
+            ]
           },
           "name": {
             "type": "string"
@@ -6004,8 +6004,10 @@
                 }
               },
               "generation": {
-                "type": "object",
-                "nullable": true,
+                "type": [
+                  "object",
+                  "null"
+                ],
                 "properties": {
                   "id": {
                     "type": "integer"
@@ -6014,12 +6016,16 @@
                     "type": "string"
                   },
                   "yearBegin": {
-                    "type": "string",
-                    "nullable": true
+                    "type": [
+                      "string",
+                      "null"
+                    ]
                   },
                   "yearEnd": {
-                    "type": "string",
-                    "nullable": true
+                    "type": [
+                      "string",
+                      "null"
+                    ]
                   }
                 }
               }
@@ -6075,8 +6081,10 @@
             "type": "integer"
           },
           "generationId": {
-            "type": "integer",
-            "nullable": true
+            "type": [
+              "integer",
+              "null"
+            ]
           },
           "name": {
             "type": "string"
@@ -6134,8 +6142,10 @@
                 }
               },
               "generation": {
-                "type": "object",
-                "nullable": true,
+                "type": [
+                  "object",
+                  "null"
+                ],
                 "properties": {
                   "id": {
                     "type": "integer"
@@ -6144,12 +6154,16 @@
                     "type": "string"
                   },
                   "yearBegin": {
-                    "type": "string",
-                    "nullable": true
+                    "type": [
+                      "string",
+                      "null"
+                    ]
                   },
                   "yearEnd": {
-                    "type": "string",
-                    "nullable": true
+                    "type": [
+                      "string",
+                      "null"
+                    ]
                   }
                 }
               }
@@ -6275,8 +6289,10 @@
             "type": "string"
           },
           "specificationParentId": {
-            "type": "integer",
-            "nullable": true
+            "type": [
+              "integer",
+              "null"
+            ]
           },
           "dateCreate": {
             "type": "integer"
@@ -6346,8 +6362,10 @@
             "type": "string"
           },
           "specificationParentId": {
-            "type": "integer",
-            "nullable": true
+            "type": [
+              "integer",
+              "null"
+            ]
           },
           "dateCreate": {
             "type": "integer"
@@ -6387,12 +6405,16 @@
             ]
           },
           "yearBegin": {
-            "type": "integer",
-            "nullable": true
+            "type": [
+              "integer",
+              "null"
+            ]
           },
           "yearEnd": {
-            "type": "integer",
-            "nullable": true
+            "type": [
+              "integer",
+              "null"
+            ]
           },
           "breadcrumbs": {
             "type": "object"
@@ -6461,12 +6483,16 @@
             ]
           },
           "yearBegin": {
-            "type": "integer",
-            "nullable": true
+            "type": [
+              "integer",
+              "null"
+            ]
           },
           "yearEnd": {
-            "type": "integer",
-            "nullable": true
+            "type": [
+              "integer",
+              "null"
+            ]
           },
           "breadcrumbs": {
             "type": "object"
@@ -6501,12 +6527,16 @@
             "type": "string"
           },
           "startProductionYear": {
-            "type": "integer",
-            "nullable": true
+            "type": [
+              "integer",
+              "null"
+            ]
           },
           "endProductionYear": {
-            "type": "integer",
-            "nullable": true
+            "type": [
+              "integer",
+              "null"
+            ]
           },
           "dateCreate": {
             "type": "integer"
@@ -6567,8 +6597,10 @@
                 }
               },
               "generation": {
-                "type": "object",
-                "nullable": true,
+                "type": [
+                  "object",
+                  "null"
+                ],
                 "properties": {
                   "id": {
                     "type": "integer"
@@ -6577,12 +6609,16 @@
                     "type": "string"
                   },
                   "yearBegin": {
-                    "type": "string",
-                    "nullable": true
+                    "type": [
+                      "string",
+                      "null"
+                    ]
                   },
                   "yearEnd": {
-                    "type": "string",
-                    "nullable": true
+                    "type": [
+                      "string",
+                      "null"
+                    ]
                   }
                 }
               },
@@ -6790,12 +6826,16 @@
             "type": "string"
           },
           "startProductionYear": {
-            "type": "integer",
-            "nullable": true
+            "type": [
+              "integer",
+              "null"
+            ]
           },
           "endProductionYear": {
-            "type": "integer",
-            "nullable": true
+            "type": [
+              "integer",
+              "null"
+            ]
           },
           "dateCreate": {
             "type": "integer"
@@ -6856,8 +6896,10 @@
                 }
               },
               "generation": {
-                "type": "object",
-                "nullable": true,
+                "type": [
+                  "object",
+                  "null"
+                ],
                 "properties": {
                   "id": {
                     "type": "integer"
@@ -6866,12 +6908,16 @@
                     "type": "string"
                   },
                   "yearBegin": {
-                    "type": "string",
-                    "nullable": true
+                    "type": [
+                      "string",
+                      "null"
+                    ]
                   },
                   "yearEnd": {
-                    "type": "string",
-                    "nullable": true
+                    "type": [
+                      "string",
+                      "null"
+                    ]
                   }
                 }
               },
