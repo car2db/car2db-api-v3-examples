@@ -10,8 +10,8 @@
   },
   "servers": [
     {
-      "url": "/",
-      "description": ""
+      "url": "https://v3.api.car2db.com",
+      "description": "Production"
     }
   ],
   "paths": {
@@ -178,7 +178,8 @@
             "schema": {
               "type": "integer",
               "default": 30,
-              "minimum": 0
+              "minimum": 0,
+              "maximum": 100
             },
             "style": "form",
             "explode": false,
@@ -223,6 +224,38 @@
               "type": "integer"
             },
             "style": "form",
+            "explode": false,
+            "allowReserved": false
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "description": "Language for response data. Supported: en-US, ru-RU, de-DE, es-ES, it-IT, pl-PL, fr-FR, da-DA, pt-BR, tr-TR, ar-SA, lv-LV, th-TH, zh-CN. Default: en-US",
+            "required": false,
+            "deprecated": false,
+            "allowEmptyValue": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "en-US",
+                "ru-RU",
+                "de-DE",
+                "es-ES",
+                "it-IT",
+                "pl-PL",
+                "fr-FR",
+                "da-DA",
+                "pt-BR",
+                "tr-TR",
+                "ar-SA",
+                "lv-LV",
+                "th-TH",
+                "zh-CN"
+              ],
+              "default": "en-US",
+              "example": "en-US"
+            },
+            "style": "simple",
             "explode": false,
             "allowReserved": false
           }
@@ -311,6 +344,38 @@
             "style": "simple",
             "explode": false,
             "allowReserved": false
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "description": "Language for response data. Supported: en-US, ru-RU, de-DE, es-ES, it-IT, pl-PL, fr-FR, da-DA, pt-BR, tr-TR, ar-SA, lv-LV, th-TH, zh-CN. Default: en-US",
+            "required": false,
+            "deprecated": false,
+            "allowEmptyValue": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "en-US",
+                "ru-RU",
+                "de-DE",
+                "es-ES",
+                "it-IT",
+                "pl-PL",
+                "fr-FR",
+                "da-DA",
+                "pt-BR",
+                "tr-TR",
+                "ar-SA",
+                "lv-LV",
+                "th-TH",
+                "zh-CN"
+              ],
+              "default": "en-US",
+              "example": "en-US"
+            },
+            "style": "simple",
+            "explode": false,
+            "allowReserved": false
           }
         ],
         "deprecated": false
@@ -391,11 +456,11 @@
               }
             }
           },
-          "403": {
-            "description": "Authorization error"
-          },
           "404": {
             "description": "Equipment not found"
+          },
+          "403": {
+            "description": "Authorization error"
           }
         },
         "summary": "Get full equipment information",
@@ -410,6 +475,38 @@
             "allowEmptyValue": false,
             "schema": {
               "type": "integer"
+            },
+            "style": "simple",
+            "explode": false,
+            "allowReserved": false
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "description": "Language for response data. Supported: en-US, ru-RU, de-DE, es-ES, it-IT, pl-PL, fr-FR, da-DA, pt-BR, tr-TR, ar-SA, lv-LV, th-TH, zh-CN. Default: en-US",
+            "required": false,
+            "deprecated": false,
+            "allowEmptyValue": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "en-US",
+                "ru-RU",
+                "de-DE",
+                "es-ES",
+                "it-IT",
+                "pl-PL",
+                "fr-FR",
+                "da-DA",
+                "pt-BR",
+                "tr-TR",
+                "ar-SA",
+                "lv-LV",
+                "th-TH",
+                "zh-CN"
+              ],
+              "default": "en-US",
+              "example": "en-US"
             },
             "style": "simple",
             "explode": false,
@@ -582,7 +679,8 @@
             "schema": {
               "type": "integer",
               "default": 30,
-              "minimum": 0
+              "minimum": 0,
+              "maximum": 100
             },
             "style": "form",
             "explode": false,
@@ -627,6 +725,38 @@
               "type": "integer"
             },
             "style": "form",
+            "explode": false,
+            "allowReserved": false
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "description": "Language for response data. Supported: en-US, ru-RU, de-DE, es-ES, it-IT, pl-PL, fr-FR, da-DA, pt-BR, tr-TR, ar-SA, lv-LV, th-TH, zh-CN. Default: en-US",
+            "required": false,
+            "deprecated": false,
+            "allowEmptyValue": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "en-US",
+                "ru-RU",
+                "de-DE",
+                "es-ES",
+                "it-IT",
+                "pl-PL",
+                "fr-FR",
+                "da-DA",
+                "pt-BR",
+                "tr-TR",
+                "ar-SA",
+                "lv-LV",
+                "th-TH",
+                "zh-CN"
+              ],
+              "default": "en-US",
+              "example": "en-US"
+            },
+            "style": "simple",
             "explode": false,
             "allowReserved": false
           }
@@ -711,6 +841,38 @@
             "allowEmptyValue": false,
             "schema": {
               "type": "string"
+            },
+            "style": "simple",
+            "explode": false,
+            "allowReserved": false
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "description": "Language for response data. Supported: en-US, ru-RU, de-DE, es-ES, it-IT, pl-PL, fr-FR, da-DA, pt-BR, tr-TR, ar-SA, lv-LV, th-TH, zh-CN. Default: en-US",
+            "required": false,
+            "deprecated": false,
+            "allowEmptyValue": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "en-US",
+                "ru-RU",
+                "de-DE",
+                "es-ES",
+                "it-IT",
+                "pl-PL",
+                "fr-FR",
+                "da-DA",
+                "pt-BR",
+                "tr-TR",
+                "ar-SA",
+                "lv-LV",
+                "th-TH",
+                "zh-CN"
+              ],
+              "default": "en-US",
+              "example": "en-US"
             },
             "style": "simple",
             "explode": false,
@@ -883,7 +1045,8 @@
             "schema": {
               "type": "integer",
               "default": 30,
-              "minimum": 0
+              "minimum": 0,
+              "maximum": 5000
             },
             "style": "form",
             "explode": false,
@@ -914,6 +1077,38 @@
               "type": "integer"
             },
             "style": "form",
+            "explode": false,
+            "allowReserved": false
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "description": "Language for response data. Supported: en-US, ru-RU, de-DE, es-ES, it-IT, pl-PL, fr-FR, da-DA, pt-BR, tr-TR, ar-SA, lv-LV, th-TH, zh-CN. Default: en-US",
+            "required": false,
+            "deprecated": false,
+            "allowEmptyValue": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "en-US",
+                "ru-RU",
+                "de-DE",
+                "es-ES",
+                "it-IT",
+                "pl-PL",
+                "fr-FR",
+                "da-DA",
+                "pt-BR",
+                "tr-TR",
+                "ar-SA",
+                "lv-LV",
+                "th-TH",
+                "zh-CN"
+              ],
+              "default": "en-US",
+              "example": "en-US"
+            },
+            "style": "simple",
             "explode": false,
             "allowReserved": false
           }
@@ -998,6 +1193,38 @@
             "allowEmptyValue": false,
             "schema": {
               "type": "string"
+            },
+            "style": "simple",
+            "explode": false,
+            "allowReserved": false
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "description": "Language for response data. Supported: en-US, ru-RU, de-DE, es-ES, it-IT, pl-PL, fr-FR, da-DA, pt-BR, tr-TR, ar-SA, lv-LV, th-TH, zh-CN. Default: en-US",
+            "required": false,
+            "deprecated": false,
+            "allowEmptyValue": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "en-US",
+                "ru-RU",
+                "de-DE",
+                "es-ES",
+                "it-IT",
+                "pl-PL",
+                "fr-FR",
+                "da-DA",
+                "pt-BR",
+                "tr-TR",
+                "ar-SA",
+                "lv-LV",
+                "th-TH",
+                "zh-CN"
+              ],
+              "default": "en-US",
+              "example": "en-US"
             },
             "style": "simple",
             "explode": false,
@@ -1170,7 +1397,8 @@
             "schema": {
               "type": "integer",
               "default": 30,
-              "minimum": 0
+              "minimum": 0,
+              "maximum": 100
             },
             "style": "form",
             "explode": false,
@@ -1215,6 +1443,38 @@
               "type": "integer"
             },
             "style": "form",
+            "explode": false,
+            "allowReserved": false
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "description": "Language for response data. Supported: en-US, ru-RU, de-DE, es-ES, it-IT, pl-PL, fr-FR, da-DA, pt-BR, tr-TR, ar-SA, lv-LV, th-TH, zh-CN. Default: en-US",
+            "required": false,
+            "deprecated": false,
+            "allowEmptyValue": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "en-US",
+                "ru-RU",
+                "de-DE",
+                "es-ES",
+                "it-IT",
+                "pl-PL",
+                "fr-FR",
+                "da-DA",
+                "pt-BR",
+                "tr-TR",
+                "ar-SA",
+                "lv-LV",
+                "th-TH",
+                "zh-CN"
+              ],
+              "default": "en-US",
+              "example": "en-US"
+            },
+            "style": "simple",
             "explode": false,
             "allowReserved": false
           }
@@ -1299,6 +1559,38 @@
             "allowEmptyValue": false,
             "schema": {
               "type": "string"
+            },
+            "style": "simple",
+            "explode": false,
+            "allowReserved": false
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "description": "Language for response data. Supported: en-US, ru-RU, de-DE, es-ES, it-IT, pl-PL, fr-FR, da-DA, pt-BR, tr-TR, ar-SA, lv-LV, th-TH, zh-CN. Default: en-US",
+            "required": false,
+            "deprecated": false,
+            "allowEmptyValue": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "en-US",
+                "ru-RU",
+                "de-DE",
+                "es-ES",
+                "it-IT",
+                "pl-PL",
+                "fr-FR",
+                "da-DA",
+                "pt-BR",
+                "tr-TR",
+                "ar-SA",
+                "lv-LV",
+                "th-TH",
+                "zh-CN"
+              ],
+              "default": "en-US",
+              "example": "en-US"
             },
             "style": "simple",
             "explode": false,
@@ -1471,7 +1763,8 @@
             "schema": {
               "type": "integer",
               "default": 30,
-              "minimum": 0
+              "minimum": 0,
+              "maximum": 100
             },
             "style": "form",
             "explode": false,
@@ -1530,6 +1823,38 @@
               "type": "integer"
             },
             "style": "form",
+            "explode": false,
+            "allowReserved": false
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "description": "Language for response data. Supported: en-US, ru-RU, de-DE, es-ES, it-IT, pl-PL, fr-FR, da-DA, pt-BR, tr-TR, ar-SA, lv-LV, th-TH, zh-CN. Default: en-US",
+            "required": false,
+            "deprecated": false,
+            "allowEmptyValue": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "en-US",
+                "ru-RU",
+                "de-DE",
+                "es-ES",
+                "it-IT",
+                "pl-PL",
+                "fr-FR",
+                "da-DA",
+                "pt-BR",
+                "tr-TR",
+                "ar-SA",
+                "lv-LV",
+                "th-TH",
+                "zh-CN"
+              ],
+              "default": "en-US",
+              "example": "en-US"
+            },
+            "style": "simple",
             "explode": false,
             "allowReserved": false
           }
@@ -1614,6 +1939,38 @@
             "allowEmptyValue": false,
             "schema": {
               "type": "string"
+            },
+            "style": "simple",
+            "explode": false,
+            "allowReserved": false
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "description": "Language for response data. Supported: en-US, ru-RU, de-DE, es-ES, it-IT, pl-PL, fr-FR, da-DA, pt-BR, tr-TR, ar-SA, lv-LV, th-TH, zh-CN. Default: en-US",
+            "required": false,
+            "deprecated": false,
+            "allowEmptyValue": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "en-US",
+                "ru-RU",
+                "de-DE",
+                "es-ES",
+                "it-IT",
+                "pl-PL",
+                "fr-FR",
+                "da-DA",
+                "pt-BR",
+                "tr-TR",
+                "ar-SA",
+                "lv-LV",
+                "th-TH",
+                "zh-CN"
+              ],
+              "default": "en-US",
+              "example": "en-US"
             },
             "style": "simple",
             "explode": false,
@@ -1786,7 +2143,8 @@
             "schema": {
               "type": "integer",
               "default": 30,
-              "minimum": 0
+              "minimum": 0,
+              "maximum": 100
             },
             "style": "form",
             "explode": false,
@@ -1832,6 +2190,38 @@
               "type": "integer"
             },
             "style": "form",
+            "explode": false,
+            "allowReserved": false
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "description": "Language for response data. Supported: en-US, ru-RU, de-DE, es-ES, it-IT, pl-PL, fr-FR, da-DA, pt-BR, tr-TR, ar-SA, lv-LV, th-TH, zh-CN. Default: en-US",
+            "required": false,
+            "deprecated": false,
+            "allowEmptyValue": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "en-US",
+                "ru-RU",
+                "de-DE",
+                "es-ES",
+                "it-IT",
+                "pl-PL",
+                "fr-FR",
+                "da-DA",
+                "pt-BR",
+                "tr-TR",
+                "ar-SA",
+                "lv-LV",
+                "th-TH",
+                "zh-CN"
+              ],
+              "default": "en-US",
+              "example": "en-US"
+            },
+            "style": "simple",
             "explode": false,
             "allowReserved": false
           }
@@ -1916,6 +2306,38 @@
             "allowEmptyValue": false,
             "schema": {
               "type": "string"
+            },
+            "style": "simple",
+            "explode": false,
+            "allowReserved": false
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "description": "Language for response data. Supported: en-US, ru-RU, de-DE, es-ES, it-IT, pl-PL, fr-FR, da-DA, pt-BR, tr-TR, ar-SA, lv-LV, th-TH, zh-CN. Default: en-US",
+            "required": false,
+            "deprecated": false,
+            "allowEmptyValue": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "en-US",
+                "ru-RU",
+                "de-DE",
+                "es-ES",
+                "it-IT",
+                "pl-PL",
+                "fr-FR",
+                "da-DA",
+                "pt-BR",
+                "tr-TR",
+                "ar-SA",
+                "lv-LV",
+                "th-TH",
+                "zh-CN"
+              ],
+              "default": "en-US",
+              "example": "en-US"
             },
             "style": "simple",
             "explode": false,
@@ -2088,7 +2510,8 @@
             "schema": {
               "type": "integer",
               "default": 30,
-              "minimum": 0
+              "minimum": 0,
+              "maximum": 100
             },
             "style": "form",
             "explode": false,
@@ -2147,6 +2570,38 @@
               "type": "integer"
             },
             "style": "form",
+            "explode": false,
+            "allowReserved": false
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "description": "Language for response data. Supported: en-US, ru-RU, de-DE, es-ES, it-IT, pl-PL, fr-FR, da-DA, pt-BR, tr-TR, ar-SA, lv-LV, th-TH, zh-CN. Default: en-US",
+            "required": false,
+            "deprecated": false,
+            "allowEmptyValue": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "en-US",
+                "ru-RU",
+                "de-DE",
+                "es-ES",
+                "it-IT",
+                "pl-PL",
+                "fr-FR",
+                "da-DA",
+                "pt-BR",
+                "tr-TR",
+                "ar-SA",
+                "lv-LV",
+                "th-TH",
+                "zh-CN"
+              ],
+              "default": "en-US",
+              "example": "en-US"
+            },
+            "style": "simple",
             "explode": false,
             "allowReserved": false
           }
@@ -2231,6 +2686,38 @@
             "allowEmptyValue": false,
             "schema": {
               "type": "string"
+            },
+            "style": "simple",
+            "explode": false,
+            "allowReserved": false
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "description": "Language for response data. Supported: en-US, ru-RU, de-DE, es-ES, it-IT, pl-PL, fr-FR, da-DA, pt-BR, tr-TR, ar-SA, lv-LV, th-TH, zh-CN. Default: en-US",
+            "required": false,
+            "deprecated": false,
+            "allowEmptyValue": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "en-US",
+                "ru-RU",
+                "de-DE",
+                "es-ES",
+                "it-IT",
+                "pl-PL",
+                "fr-FR",
+                "da-DA",
+                "pt-BR",
+                "tr-TR",
+                "ar-SA",
+                "lv-LV",
+                "th-TH",
+                "zh-CN"
+              ],
+              "default": "en-US",
+              "example": "en-US"
             },
             "style": "simple",
             "explode": false,
@@ -2403,7 +2890,8 @@
             "schema": {
               "type": "integer",
               "default": 30,
-              "minimum": 0
+              "minimum": 0,
+              "maximum": 100
             },
             "style": "form",
             "explode": false,
@@ -2462,6 +2950,38 @@
               "type": "integer"
             },
             "style": "form",
+            "explode": false,
+            "allowReserved": false
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "description": "Language for response data. Supported: en-US, ru-RU, de-DE, es-ES, it-IT, pl-PL, fr-FR, da-DA, pt-BR, tr-TR, ar-SA, lv-LV, th-TH, zh-CN. Default: en-US",
+            "required": false,
+            "deprecated": false,
+            "allowEmptyValue": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "en-US",
+                "ru-RU",
+                "de-DE",
+                "es-ES",
+                "it-IT",
+                "pl-PL",
+                "fr-FR",
+                "da-DA",
+                "pt-BR",
+                "tr-TR",
+                "ar-SA",
+                "lv-LV",
+                "th-TH",
+                "zh-CN"
+              ],
+              "default": "en-US",
+              "example": "en-US"
+            },
+            "style": "simple",
             "explode": false,
             "allowReserved": false
           }
@@ -2546,6 +3066,38 @@
             "allowEmptyValue": false,
             "schema": {
               "type": "string"
+            },
+            "style": "simple",
+            "explode": false,
+            "allowReserved": false
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "description": "Language for response data. Supported: en-US, ru-RU, de-DE, es-ES, it-IT, pl-PL, fr-FR, da-DA, pt-BR, tr-TR, ar-SA, lv-LV, th-TH, zh-CN. Default: en-US",
+            "required": false,
+            "deprecated": false,
+            "allowEmptyValue": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "en-US",
+                "ru-RU",
+                "de-DE",
+                "es-ES",
+                "it-IT",
+                "pl-PL",
+                "fr-FR",
+                "da-DA",
+                "pt-BR",
+                "tr-TR",
+                "ar-SA",
+                "lv-LV",
+                "th-TH",
+                "zh-CN"
+              ],
+              "default": "en-US",
+              "example": "en-US"
             },
             "style": "simple",
             "explode": false,
@@ -2718,7 +3270,8 @@
             "schema": {
               "type": "integer",
               "default": 30,
-              "minimum": 0
+              "minimum": 0,
+              "maximum": 100
             },
             "style": "form",
             "explode": false,
@@ -2764,6 +3317,38 @@
               "type": "integer"
             },
             "style": "form",
+            "explode": false,
+            "allowReserved": false
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "description": "Language for response data. Supported: en-US, ru-RU, de-DE, es-ES, it-IT, pl-PL, fr-FR, da-DA, pt-BR, tr-TR, ar-SA, lv-LV, th-TH, zh-CN. Default: en-US",
+            "required": false,
+            "deprecated": false,
+            "allowEmptyValue": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "en-US",
+                "ru-RU",
+                "de-DE",
+                "es-ES",
+                "it-IT",
+                "pl-PL",
+                "fr-FR",
+                "da-DA",
+                "pt-BR",
+                "tr-TR",
+                "ar-SA",
+                "lv-LV",
+                "th-TH",
+                "zh-CN"
+              ],
+              "default": "en-US",
+              "example": "en-US"
+            },
+            "style": "simple",
             "explode": false,
             "allowReserved": false
           }
@@ -2848,6 +3433,38 @@
             "allowEmptyValue": false,
             "schema": {
               "type": "string"
+            },
+            "style": "simple",
+            "explode": false,
+            "allowReserved": false
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "description": "Language for response data. Supported: en-US, ru-RU, de-DE, es-ES, it-IT, pl-PL, fr-FR, da-DA, pt-BR, tr-TR, ar-SA, lv-LV, th-TH, zh-CN. Default: en-US",
+            "required": false,
+            "deprecated": false,
+            "allowEmptyValue": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "en-US",
+                "ru-RU",
+                "de-DE",
+                "es-ES",
+                "it-IT",
+                "pl-PL",
+                "fr-FR",
+                "da-DA",
+                "pt-BR",
+                "tr-TR",
+                "ar-SA",
+                "lv-LV",
+                "th-TH",
+                "zh-CN"
+              ],
+              "default": "en-US",
+              "example": "en-US"
             },
             "style": "simple",
             "explode": false,
@@ -3020,7 +3637,8 @@
             "schema": {
               "type": "integer",
               "default": 30,
-              "minimum": 0
+              "minimum": 0,
+              "maximum": 100
             },
             "style": "form",
             "explode": false,
@@ -3079,6 +3697,38 @@
               "type": "integer"
             },
             "style": "form",
+            "explode": false,
+            "allowReserved": false
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "description": "Language for response data. Supported: en-US, ru-RU, de-DE, es-ES, it-IT, pl-PL, fr-FR, da-DA, pt-BR, tr-TR, ar-SA, lv-LV, th-TH, zh-CN. Default: en-US",
+            "required": false,
+            "deprecated": false,
+            "allowEmptyValue": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "en-US",
+                "ru-RU",
+                "de-DE",
+                "es-ES",
+                "it-IT",
+                "pl-PL",
+                "fr-FR",
+                "da-DA",
+                "pt-BR",
+                "tr-TR",
+                "ar-SA",
+                "lv-LV",
+                "th-TH",
+                "zh-CN"
+              ],
+              "default": "en-US",
+              "example": "en-US"
+            },
+            "style": "simple",
             "explode": false,
             "allowReserved": false
           }
@@ -3167,6 +3817,38 @@
             "style": "simple",
             "explode": false,
             "allowReserved": false
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "description": "Language for response data. Supported: en-US, ru-RU, de-DE, es-ES, it-IT, pl-PL, fr-FR, da-DA, pt-BR, tr-TR, ar-SA, lv-LV, th-TH, zh-CN. Default: en-US",
+            "required": false,
+            "deprecated": false,
+            "allowEmptyValue": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "en-US",
+                "ru-RU",
+                "de-DE",
+                "es-ES",
+                "it-IT",
+                "pl-PL",
+                "fr-FR",
+                "da-DA",
+                "pt-BR",
+                "tr-TR",
+                "ar-SA",
+                "lv-LV",
+                "th-TH",
+                "zh-CN"
+              ],
+              "default": "en-US",
+              "example": "en-US"
+            },
+            "style": "simple",
+            "explode": false,
+            "allowReserved": false
           }
         ],
         "deprecated": false
@@ -3246,11 +3928,11 @@
               }
             }
           },
-          "403": {
-            "description": "Access denied"
-          },
           "404": {
             "description": "Trim not found"
+          },
+          "403": {
+            "description": "Access denied"
           }
         },
         "summary": "Get full trim information",
@@ -3265,6 +3947,38 @@
             "allowEmptyValue": false,
             "schema": {
               "type": "string"
+            },
+            "style": "simple",
+            "explode": false,
+            "allowReserved": false
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "description": "Language for response data. Supported: en-US, ru-RU, de-DE, es-ES, it-IT, pl-PL, fr-FR, da-DA, pt-BR, tr-TR, ar-SA, lv-LV, th-TH, zh-CN. Default: en-US",
+            "required": false,
+            "deprecated": false,
+            "allowEmptyValue": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "en-US",
+                "ru-RU",
+                "de-DE",
+                "es-ES",
+                "it-IT",
+                "pl-PL",
+                "fr-FR",
+                "da-DA",
+                "pt-BR",
+                "tr-TR",
+                "ar-SA",
+                "lv-LV",
+                "th-TH",
+                "zh-CN"
+              ],
+              "default": "en-US",
+              "example": "en-US"
             },
             "style": "simple",
             "explode": false,
@@ -3437,7 +4151,8 @@
             "schema": {
               "type": "integer",
               "default": 30,
-              "minimum": 0
+              "minimum": 0,
+              "maximum": 100
             },
             "style": "form",
             "explode": false,
@@ -3454,6 +4169,38 @@
               "type": "boolean"
             },
             "style": "form",
+            "explode": false,
+            "allowReserved": false
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "description": "Language for response data. Supported: en-US, ru-RU, de-DE, es-ES, it-IT, pl-PL, fr-FR, da-DA, pt-BR, tr-TR, ar-SA, lv-LV, th-TH, zh-CN. Default: en-US",
+            "required": false,
+            "deprecated": false,
+            "allowEmptyValue": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "en-US",
+                "ru-RU",
+                "de-DE",
+                "es-ES",
+                "it-IT",
+                "pl-PL",
+                "fr-FR",
+                "da-DA",
+                "pt-BR",
+                "tr-TR",
+                "ar-SA",
+                "lv-LV",
+                "th-TH",
+                "zh-CN"
+              ],
+              "default": "en-US",
+              "example": "en-US"
+            },
+            "style": "simple",
             "explode": false,
             "allowReserved": false
           }
@@ -3538,6 +4285,38 @@
             "allowEmptyValue": false,
             "schema": {
               "type": "string"
+            },
+            "style": "simple",
+            "explode": false,
+            "allowReserved": false
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "description": "Language for response data. Supported: en-US, ru-RU, de-DE, es-ES, it-IT, pl-PL, fr-FR, da-DA, pt-BR, tr-TR, ar-SA, lv-LV, th-TH, zh-CN. Default: en-US",
+            "required": false,
+            "deprecated": false,
+            "allowEmptyValue": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "en-US",
+                "ru-RU",
+                "de-DE",
+                "es-ES",
+                "it-IT",
+                "pl-PL",
+                "fr-FR",
+                "da-DA",
+                "pt-BR",
+                "tr-TR",
+                "ar-SA",
+                "lv-LV",
+                "th-TH",
+                "zh-CN"
+              ],
+              "default": "en-US",
+              "example": "en-US"
             },
             "style": "simple",
             "explode": false,
@@ -3754,6 +4533,38 @@
             "style": "form",
             "explode": false,
             "allowReserved": false
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "description": "Language for response data. Supported: en-US, ru-RU, de-DE, es-ES, it-IT, pl-PL, fr-FR, da-DA, pt-BR, tr-TR, ar-SA, lv-LV, th-TH, zh-CN. Default: en-US",
+            "required": false,
+            "deprecated": false,
+            "allowEmptyValue": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "en-US",
+                "ru-RU",
+                "de-DE",
+                "es-ES",
+                "it-IT",
+                "pl-PL",
+                "fr-FR",
+                "da-DA",
+                "pt-BR",
+                "tr-TR",
+                "ar-SA",
+                "lv-LV",
+                "th-TH",
+                "zh-CN"
+              ],
+              "default": "en-US",
+              "example": "en-US"
+            },
+            "style": "simple",
+            "explode": false,
+            "allowReserved": false
           }
         ],
         "deprecated": false
@@ -3852,6 +4663,38 @@
               "type": "integer"
             },
             "style": "form",
+            "explode": false,
+            "allowReserved": false
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "description": "Language for response data. Supported: en-US, ru-RU, de-DE, es-ES, it-IT, pl-PL, fr-FR, da-DA, pt-BR, tr-TR, ar-SA, lv-LV, th-TH, zh-CN. Default: en-US",
+            "required": false,
+            "deprecated": false,
+            "allowEmptyValue": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "en-US",
+                "ru-RU",
+                "de-DE",
+                "es-ES",
+                "it-IT",
+                "pl-PL",
+                "fr-FR",
+                "da-DA",
+                "pt-BR",
+                "tr-TR",
+                "ar-SA",
+                "lv-LV",
+                "th-TH",
+                "zh-CN"
+              ],
+              "default": "en-US",
+              "example": "en-US"
+            },
+            "style": "simple",
             "explode": false,
             "allowReserved": false
           }
