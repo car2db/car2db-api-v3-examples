@@ -200,6 +200,8 @@ Available for all 5 languages.
 - **OpenAPI Spec:** [openapi.json](openapi.json)
 - **Interactive Docs:** [https://v3.api.car2db.com/docs](https://v3.api.car2db.com/docs) _(coming soon)_
 - **API Base URL:** `https://v3.api.car2db.com`
+- **MCP server:** [car2db-api-v3-mcp](https://github.com/car2db/car2db-api-v3-mcp) for Claude, Cursor and VS Code
+- **Database files:** [vehicle-database](https://github.com/car2db/vehicle-database), MySQL schema, SQL queries, sample data and current row counts
 
 ## Rate Limits
 
